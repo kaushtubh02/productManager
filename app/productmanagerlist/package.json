@@ -1,0 +1,13 @@
+{
+  "name": "productmanagerlist",
+  "version": "1.0.0",
+  "description": "SAP Fiori Elements List Report for Product Manager (FPM)",
+  "main": "index.js",
+  "scripts": {
+    "start": "ui5 serve",
+    "build": "ui5 build --clean-dest"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.0.0"
+  }
+}

@@ -1,0 +1,21 @@
+ProductID;ProductName;UnitPrice;UnitsInStock;Category;Discontinued;Featured
+1;Chai Green Tea;18.00;120;Beverages;false;false
+2;Chang Premium Lager;19.00;17;Beverages;false;false
+3;Aniseed Syrup;10.00;5;Condiments;false;false
+4;Cajun Seasoning Blend;22.00;75;Condiments;false;true
+5;Gumbo Mix Deluxe;21.35;0;Condiments;true;false
+6;Boysenberry Preserve;25.00;200;Condiments;false;false
+7;Organic Dried Pears;30.00;15;Produce;false;false
+8;Cranberry Sauce Classic;40.00;3;Condiments;false;false
+9;Wagyu Beef Selection;97.00;8;Meat/Poultry;false;true
+10;Ikura Salmon Roe;31.00;45;Seafood;false;false
+11;Aged Cabrales Cheese;21.00;22;Dairy Products;false;false
+12;Manchego Reserve;38.00;90;Dairy Products;false;false
+13;Kombu Seaweed;6.00;24;Seafood;false;false
+14;Silken Tofu Premium;23.25;60;Produce;false;false
+15;Shoyu Soy Sauce;15.50;1;Condiments;false;false
+16;Pavlova Dessert Mix;17.45;55;Confections;false;false
+17;Prime Mutton Cut;39.00;0;Meat/Poultry;true;false
+18;Barramundi Fillet;62.50;35;Seafood;false;true
+19;Chocolate Biscuit Tin;9.20;110;Confections;false;false
+20;Marmalade Gold Label;81.00;6;Confections;false;false

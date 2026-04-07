@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="expires" content="0" />
+    <title>Product Manager</title>
+
+    <!-- 1. FLP sandbox config — MUST come before sandbox.js -->
+    <script>
+        window["sap-ushell-config"] = {
+            defaultRenderer: "fiori2",
+            applications: {
+                "ProductManager-display": {
+                    title: "Product Manager",
+                    description: "Product Manager List Report",
+                    additionalInformation: "SAPUI5.Component=product.manager.list",
+                    applicationType: "URL",
+                    url: ".",
+                    navigationMode: "embedded"
+                }
+            }
+        };
+    </script>
+
+    <!-- 2. FLP sandbox bootstrap (provides shell services) -->
+    <script id="sap-ushell-bootstrap"
+            src="https://ui5.sap.com/1.120.0/test-resources/sap/ushell/bootstrap/sandbox.js">
+    </script>
+
+    <!-- 3. UI5 core bootstrap -->
+    <script id="sap-ui-bootstrap"
+            src="https://ui5.sap.com/1.120.0/resources/sap-ui-core.js"
+            data-sap-ui-theme="sap_horizon"
+            data-sap-ui-resource-roots='{ "product.manager.list": "./" }'
+            data-sap-ui-compat-version="edge"
+            data-sap-ui-async="true"
+            data-sap-ui-frame-options="trusted"
+            data-sap-ui-xx-component-preload="off">
+    </script>
+
+    <!-- 4. Render FLP shell after UI5 init -->
+    <script>
+        sap.ui.getCore().attachInit(function () {
+            sap.ushell.Container.createRenderer("fiori2").placeAt("content");
+        });
+    </script>
+</head>
+<body class="sapUiBody sapUiSizeCompact" id="content" role="application">
+</body>
+</html>

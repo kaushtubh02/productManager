@@ -1,0 +1,145 @@
+{
+    "_version": "1.59.0",
+    "sap.app": {
+        "id": "product.manager.list",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "applicationVersion": {
+            "version": "1.0.0"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "/odata/v4/productmanager/",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "4.0"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": true,
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "": {
+                "dataSource": "mainService",
+                "type": "sap.ui.model.odata.v4.ODataModel",
+                "settings": {
+                    "operationMode": "Server",
+                    "autoExpandSelect": true,
+                    "earlyRequests": true,
+                    "groupId": "$auto",
+                    "updateGroupId": "$auto"
+                }
+            },
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "product.manager.list.i18n.i18n"
+                }
+            }
+        },
+        "routing": {
+            "routes": [
+                {
+                    "name": "ProductsList",
+                    "pattern": ":?query:",
+                    "target": "ProductsList"
+                },
+                {
+                    "name": "ProductDetail",
+                    "pattern": "Products({key}):?query:",
+                    "target": "ProductDetail"
+                }
+            ],
+            "targets": {
+                "ProductsList": {
+                    "type": "Component",
+                    "id": "ProductsList",
+                    "name": "sap.fe.templates.ListReport",
+                    "options": {
+                        "settings": {
+                            "contextPath": "/Products",
+                            "variantManagement": "Page",
+                            "initialLoad": "Enabled",
+                            "controlConfiguration": {
+                                "@com.sap.vocabularies.UI.v1.LineItem": {
+                                    "tableSettings": {
+                                        "type": "ResponsiveTable",
+                                        "selectionMode": "Multi"
+                                    },
+                                    "columns": {
+                                        "CustomColumnStockLevel": {
+                                            "header": "Stock Level",
+                                            "template": "product.manager.list.ext.customColumn.StockLevelColumn",
+                                            "availability": "Default",
+                                            "position": {
+                                                "placement": "After",
+                                                "anchor": "DataField::UnitsInStock"
+                                            },
+                                            "width": "8rem",
+                                            "properties": [
+                                                "UnitsInStock"
+                                            ]
+                                        }
+                                    },
+                                    "actions": {
+                                        "CustomActionMarkFeatured": {
+                                            "press": "product.manager.list.ext.customAction.MarkFeaturedAction.onMarkAsFeatured",
+                                            "text": "Mark as Featured",
+                                            "requiresSelection": true,
+                                            "enabled": true
+                                        }
+                                    }
+                                }
+                            },
+                            "navigation": {
+                                "Products": {
+                                    "detail": {
+                                        "route": "ProductDetail"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "ProductDetail": {
+                    "type": "Component",
+                    "id": "ProductDetail",
+                    "name": "sap.fe.templates.ObjectPage",
+                    "options": {
+                        "settings": {
+                            "contextPath": "/Products",
+                            "editableHeaderContent": false
+                        }
+                    }
+                }
+            }
+        },
+        "dependencies": {
+            "minUI5Version": "1.120.0",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.fe.core": {},
+                "sap.fe.templates": {},
+                "sap.fe.macros": {},
+                "sap.uxap": {},
+                "sap.ui.layout": {}
+            }
+        }
+    }
+}

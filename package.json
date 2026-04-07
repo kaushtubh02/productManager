@@ -1,0 +1,19 @@
+{
+  "name": "product-manager-app",
+  "version": "1.0.0",
+  "description": "SAP CAP Full-Stack Product Manager with Fiori Elements List Report (FPM)",
+  "main": "index.js",
+  "scripts": {
+    "start": "cds run --in-memory",
+    "watch": "cds watch --in-memory"
+  },
+  "dependencies": {
+    "@sap/cds": "^9",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^7.0.0",
+    "cds-plugin-ui5": "^0.16.3"
+  }
+}

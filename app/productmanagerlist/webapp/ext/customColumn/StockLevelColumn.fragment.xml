@@ -1,0 +1,13 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    core:require="{
+        StockLevelFormatter: 'product/manager/list/ext/customColumn/StockLevelFormatter'
+    }">
+    <HBox alignItems="Center" justifyContent="Start">
+        <ObjectStatus
+            text="{= ${UnitsInStock} > 50 ? 'High' : (${UnitsInStock} > 10 ? 'Medium' : (${UnitsInStock} > 0 ? 'Low' : 'Out of Stock'))}"
+            state="{= ${UnitsInStock} > 50 ? 'Success' : (${UnitsInStock} > 10 ? 'Warning' : 'Error')}"
+            icon="{= ${UnitsInStock} > 50 ? 'sap-icon://status-positive' : (${UnitsInStock} > 10 ? 'sap-icon://status-critical' : 'sap-icon://status-negative')}" />
+    </HBox>
+</core:FragmentDefinition>
